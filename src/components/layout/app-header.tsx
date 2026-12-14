@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import {
   IconBuildingStore,
   IconChevronDown,
@@ -11,12 +11,14 @@ import {
 } from '@/components/icons';
 import { useArea } from '@/features/directory/context/area-context';
 import { useCart } from '@/features/cart/context/cart-context';
+import { cn } from '@/lib/utils';
 import { LocaleSwitcher } from './locale-switcher';
 import { ThemeToggle } from './theme-toggle';
 import { ADMIN_URL } from '@/config/env';
 
 export function AppHeader() {
   const t = useTranslations();
+  const pathname = usePathname();
   const { selectedCity, selectedArea, openAreaModal } = useArea();
   const { itemCount } = useCart();
   const adminLoginUrl = `${ADMIN_URL}/login`;
@@ -26,13 +28,23 @@ export function AppHeader() {
       ? `${selectedArea.name}, ${selectedCity.name}`
       : selectedArea.name
     : selectedCity
-      ? `All ${selectedCity.name}`
+      ? selectedCity.name
       : t('header.defaultArea');
+
+  const navLinks = [
+    { href: '/', label: t('nav.home'), isActive: pathname === '/' },
+    {
+      href: '/restaurants',
+      label: t('nav.restaurants'),
+      isActive: pathname.startsWith('/restaurants') || pathname.startsWith('/r/')
+    },
+    { href: '/about', label: t('nav.about'), isActive: pathname.startsWith('/about') },
+    { href: '/contact', label: t('nav.contact'), isActive: pathname.startsWith('/contact') }
+  ];
 
   return (
     <header className='sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-md transition-colors'>
       <div className='mx-auto flex h-16 max-w-7xl 2xl:max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8'>
-        {}
         <div className='flex items-center gap-2 sm:gap-6'>
           <Link href='/' className='flex items-center gap-2 group'>
             <div className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm group-hover:scale-105 transition-transform'>
@@ -48,7 +60,6 @@ export function AppHeader() {
             </div>
           </Link>
 
-          {}
           <button
             type='button'
             onClick={openAreaModal}
@@ -64,28 +75,26 @@ export function AppHeader() {
           </button>
         </div>
 
-        {}
         <div className='flex items-center gap-1.5 sm:gap-2'>
-          {}
-          <nav className='hidden sm:flex items-center gap-1 me-2 text-sm font-medium text-muted-foreground'>
-            <Link
-              href='/'
-              className='rounded-lg px-3 py-1.5 hover:text-foreground hover:bg-muted transition-colors'
-            >
-              {t('nav.home')}
-            </Link>
-            <Link
-              href='/restaurants'
-              className='rounded-lg px-3 py-1.5 hover:text-foreground hover:bg-muted transition-colors'
-            >
-              {t('nav.restaurants')}
-            </Link>
+          <nav className='hidden md:flex items-center gap-1 me-2 text-sm font-medium text-muted-foreground'>
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                className={cn(
+                  'rounded-lg px-3 py-1.5 transition-colors hover:text-foreground hover:bg-muted',
+                  item.isActive && 'bg-primary/10 font-semibold text-primary'
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <LocaleSwitcher />
           <ThemeToggle />
 
-          {}
           <Link
             href='/cart'
             aria-label={t('header.cart')}
@@ -99,7 +108,6 @@ export function AppHeader() {
             ) : null}
           </Link>
 
-          {}
           <a
             href={adminLoginUrl}
             target='_blank'

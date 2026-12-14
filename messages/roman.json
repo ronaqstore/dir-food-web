@@ -4,8 +4,6 @@
     "tagline": "Discover local restaurants and order via WhatsApp in Lower Dir",
     "regionBadge": "Timergara & Lower Dir",
     "province": "Khyber Pakhtunkhwa",
-    "orderDirect": "Direct WhatsApp Ordering",
-    "orderDirectSubtitle": "Koi account ya app install zaroori nahi. Khana muntakhib karein aur seedha WhatsApp par bhejein.",
     "support": "Support & Inquiries:",
     "copyright": "© 2026 Dir Food. Timergara, Lower Dir, Khyber Pakhtunkhwa."
   },
@@ -20,6 +18,8 @@
   "nav": {
     "home": "Home",
     "restaurants": "Restaurants",
+    "about": "About Us",
+    "contact": "Rabta",
     "cart": "Cart",
     "orders": "Requests",
     "login": "Login",
@@ -259,6 +259,610 @@
     "notFound": "Page Not Found",
     "notFoundDesc": "The page you are looking for does not exist or has been moved.",
     "close": "Band karein",
-    "more": "mazeed"
+    "more": "mazeed",
+    "searchPlaceholder": "Search karein...",
+    "loadMore": "Mazeed Load Karein",
+    "loadingMore": "Load ho raha hai...",
+    "showingOf": "{total} mein se {count} dikhaye ja rahe hain",
+    "allLoaded": "Tamam nataij load ho gaye",
+    "noResults": "Koi nateeja nahi mila",
+    "clearSelection": "Intikhab saaf karein",
+    "loadNextItems": "Mazeed {count} load karein",
+    "nextBatch": "+{count}",
+    "showingRatio": "{showing} / {total}"
+  },
+  "aria": {
+    "breadcrumb": "Breadcrumb"
+  },
+  "footer": {
+    "trustBadge": "Verified Local Restaurants · Seedha WhatsApp",
+    "discoverTitle": "Talaash Karein",
+    "supportTitle": "Madad",
+    "companyTitle": "Company",
+    "partnersTitle": "Restaurants ke Liye",
+    "linkHowToOrder": "Kaise Kaam Karta Hai",
+    "linkFaq": "Madad & Sawalat",
+    "linkContactUs": "Rabta Karein",
+    "linkSafetyTips": "Order Safety Tips",
+    "linkAboutUs": "Hamare Bare Mein",
+    "linkOurStory": "Hamari Kahani",
+    "linkPrivacy": "Privacy Policy",
+    "linkTerms": "Terms of Service",
+    "linkListRestaurant": "Restaurant Shamil Karein",
+    "linkPartnerInquiry": "Partner Support",
+    "linkOwnerPortal": "Owner Portal Login",
+    "backToTop": "Upar jayein"
+  },
+  "aboutPage": {
+    "metaTitle": "About Dir Food | Muqami Khane aur WhatsApp Ordering",
+    "metaDescription": "Dir Food Timergara aur Lower Dir ke logon ko muqami restaurants se jorta hai. Menu dekhein, area delivery fee check karein aur seedha WhatsApp par order karein.",
+    "breadcrumbAbout": "Hamare Bare Mein",
+    "heroBadge": "Lower Dir Food Directory",
+    "h1": "About Dir Food",
+    "lead": "Timergara aur Lower Dir mein muqami restaurants ke taza menus, wazeh delivery area fees aur seedha WhatsApp kitchen ordering — bina kisi account ke.",
+    "ctaRestaurants": "Restaurants Dekhein",
+    "ctaPartner": "Restaurant Shamil Karein",
+    "ctaWhatsApp": "WhatsApp par Baat Karein",
+    "spotlightTitle": "Dir Food Directory",
+    "heroVisualCaption": "Timergara · Lower Dir · Khyber Pakhtunkhwa",
+    "heroHighlights": {
+      "pill1": "Verified Muqami Menus",
+      "pill2": "Login Zaroori Nahi",
+      "pill3": "Wazeh Area Fees",
+      "pill4": "Cash on Delivery"
+    },
+    "statsHeading": "Dir Food ek nazar mein",
+    "statRestaurants": "Active Restaurants",
+    "statCities": "Shamil Ilaqe",
+    "statLanguagesLabel": "Zabanein",
+    "statLanguagesValue": "English · اردو · پښتو",
+    "factAccountLabel": "Customer Account",
+    "factAccountValue": "Account ki Zaroorat Nahi",
+    "factOrderingLabel": "Order Tariqa",
+    "factOrderingValue": "Seedha WhatsApp",
+    "factVerifiedLabel": "Directory Standard",
+    "factVerifiedValue": "Verified Kitchens Only",
+    "storyEyebrow": "Hamara Maqsad",
+    "storyHeading": "Hamari Kahani aur Maqsad",
+    "storySubtitle": "Lower Dir mein muqami khana order karne ko aasan, wazeh aur bharosemand banana.",
+    "problemTitle": "Pehle kya Masla tha",
+    "problemBody": "Muqami taur par khana mangwane ke liye purane phone numbers dhoondne parte the, call par dishes poochhni parti thein aur delivery fee ka andaza lagana parta tha.",
+    "solutionTitle": "Hamara Hal",
+    "solutionBody": "Dir Food verified restaurants ke menus, deals, auqat aur mohallay ki delivery fee ek saaf jaga par dikhata hai taake aap seedha kitchen ko WhatsApp order bhej sakein.",
+    "howEyebrow": "Kaise Kaam Karta Hai",
+    "howHeading": "Customers aur Restaurant Owners ke Liye Aasan",
+    "howSubtitle": "Timergara aur Lower Dir ke muqami nizam ke mutabiq tayyar.",
+    "buyersTrackTitle": "Customers ke Liye",
+    "buyerSteps": {
+      "b1": {
+        "title": "Apna Ilaqa Muntakhib Karein",
+        "desc": "Lower Dir mein apna mohalla select karein aur kareebi restaurants dekhein."
+      },
+      "b2": {
+        "title": "Khana Muntakhib Karein",
+        "desc": "Taza dishes, sizes, add-ons aur deals saaf qeematon ke sath cart mein daalein."
+      },
+      "b3": {
+        "title": "WhatsApp par Bhejein",
+        "desc": "Pata aur nishani likhein aur tayyar order seedha kitchen ke WhatsApp par bhejein."
+      },
+      "b4": {
+        "title": "Delivery par Adaigi",
+        "desc": "Restaurant khana tayyar kar ke pohanchata hai aur Cash on Delivery leta hai."
+      }
+    },
+    "ownersTrackTitle": "Restaurant Owners ke Liye",
+    "ownerSteps": {
+      "o1": {
+        "title": "Online Apply Karein",
+        "desc": "Portal par register karein ya WhatsApp par hamari team se rabta karein."
+      },
+      "o2": {
+        "title": "Tasdeeq Karwayein",
+        "desc": "Admin team publish karne se pehle restaurant ki tasdeeq karti hai."
+      },
+      "o3": {
+        "title": "Menu aur Ilaqe Set Karein",
+        "desc": "Dishes, deals, auqat aur har mohallay ki delivery fee shamil karein."
+      },
+      "o4": {
+        "title": "Seedhe Orders Haasil Karein",
+        "desc": "Apne kitchen ke WhatsApp par mukammal itemized orders wasool karein."
+      }
+    },
+    "whyEyebrow": "Dir Food Kyun",
+    "whyHeading": "Lower Dir ki Muqami Dining ke Liye",
+    "whySubtitle": "Tez raftaar, saaf qeematein aur muqami kitchens se seedha rabta.",
+    "values": {
+      "v1": {
+        "title": "Asli Kitchen Menus",
+        "desc": "Dishes, portion sizes, add-ons aur combo deals seedha restaurant khud manage karta hai."
+      },
+      "v2": {
+        "title": "Wazeh Mohalla Delivery Fees",
+        "desc": "Order se pehle apna area, delivery fee aur minimum order check karein."
+      },
+      "v3": {
+        "title": "Verified Restaurants",
+        "desc": "Har hotel aur cafe admin review ke baad public directory mein aata hai."
+      },
+      "v4": {
+        "title": "Seedha WhatsApp Link",
+        "desc": "Koi login, password ya mushkil card payment steps nahi."
+      },
+      "v5": {
+        "title": "Teen Zabanein",
+        "desc": "English, Urdu aur Pashto mein mukammal RTL support ke sath."
+      },
+      "v6": {
+        "title": "Timergara & KPK ke Liye",
+        "desc": "Muqami markets, gali mohallon aur landmarks ke hisab se banaya gaya."
+      }
+    },
+    "trustEyebrow": "Bharosa aur Tahaffuz",
+    "trustHeading": "Tasdeeq aur Order ki Hifazat",
+    "trustSubtitle": "Har restaurant shaya hone se pehle review hota hai.",
+    "trustBody": "Dir Food aapko seedha azaad muqami restaurants se jorta hai. Hum restaurants ka jaiza lete hain, khulne ke auqat dikhate hain aur advance online card payments nahi lete.",
+    "safetyTipsTitle": "Order Karte Waqt Zaroori Tips",
+    "safetyTips": {
+      "tip1": "WhatsApp par Send dabane se pehle apna mohalla, nishani aur total zaroor check karein.",
+      "tip2": "Kitchen se order confirmation aur delivery time ke jawab ka intezar karein.",
+      "tip3": "Khana milne par Cash on Delivery ada karein aur apna reference code check rakhein."
+    },
+    "whereEyebrow": "Service ke Ilaqe",
+    "whereHeading": "Timergara aur Lower Dir mein Dastiyab",
+    "whereSubtitle": "Khyber Pakhtunkhwa ke muqami qasbon aur markets mein barhti hui coverage.",
+    "exploreEyebrow": "Fori Links",
+    "exploreHeading": "Dir Food Dekhein",
+    "quickRestaurants": "Restaurants Dekhein",
+    "quickFaq": "Madad & FAQs",
+    "quickPartner": "Restaurant Shamil Karein",
+    "quickContact": "Support se Rabta",
+    "faqEyebrow": "Aam Sawalat",
+    "faqTitle": "Aksar Poochhe Jane Wale Sawalat",
+    "faqSubtitle": "Dir Food par khana order karne aur shamil hone ke mutalliq saaf jawabat.",
+    "faqs": {
+      "q1": {
+        "q": "Dir Food kya hai?",
+        "a": "Dir Food Timergara, Balambat aur Lower Dir mein muqami restaurants ke menus dekhne aur WhatsApp par seedha order bhejne ka platform hai."
+      },
+      "q2": {
+        "q": "Kya order ke liye account ya app zaroori hai?",
+        "a": "Nahi. Bina account ya app install kiye seedha browser se WhatsApp par order bhej sakte hain."
+      },
+      "q3": {
+        "q": "Payment kaise hoti hai?",
+        "a": "Orders Cash on Delivery hote hain — khana milne par aap seedha restaurant ya rider ko cash dete hain."
+      },
+      "q4": {
+        "q": "Kya restaurants shaya hone se pehle check hote hain?",
+        "a": "Ji haan, har restaurant profile admin approval ke baad directory mein aati hai."
+      },
+      "q5": {
+        "q": "Restaurant Dir Food par kaise shamil ho sakta hai?",
+        "a": "List Your Restaurant page par jayein ya hamari WhatsApp support team ko message karein."
+      }
+    },
+    "contactStripTitle": "Koi sawal hai ya restaurant shamil karna chahte hain?",
+    "contactSubtitle": "Hamari muqami team se seedha WhatsApp par rabta karein ya form bharein.",
+    "contactStripLink": "Rabta Karein",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food Support — Mujhe Dir Food ke bare mein malumat chahiye."
+  },
+  "contactPage": {
+    "metaTitle": "Contact Dir Food | WhatsApp & Email Support",
+    "metaDescription": "Dir Food se WhatsApp (0302 9825213 ya 0348 4894115) ya email par rabta karein. Orders, delivery areas ya restaurant list karne ke liye madad lein.",
+    "breadcrumbContact": "Rabta Karein",
+    "heroBadge": "WhatsApp & Email Support",
+    "h1": "Contact Dir Food",
+    "intro": "Order, delivery ilaqay ya apne restaurant ko list karne mein madad chahiye? Neeche topic chunein ya seedha WhatsApp par rabta karein.",
+    "heroSendMessage": "Message Likhein",
+    "whatsappTopicPrefix": "Assalam-o-Alaikum Dir Food Support",
+    "topicHubEyebrow": "Help Hub",
+    "topicHubHeading": "Hum aapki kya madad kar sakte hain?",
+    "topicHubSubtitle": "Neeche diya gaya topic select kar ke form bharein ya seedha WhatsApp chat shuru karein.",
+    "topicTiles": {
+      "orderHelp": {
+        "title": "Order ya Restaurant Madad",
+        "desc": "Order bhejne, reference code ya menu options ke bare mein sawalat."
+      },
+      "deliveryArea": {
+        "title": "Delivery Area & Fees",
+        "desc": "Lower Dir ke mohallon ki coverage poochein ya naya ilaqah shamil karwayein."
+      },
+      "listRestaurant": {
+        "title": "Mera Restaurant Shamil Karein",
+        "desc": "Apna hotel ya kitchen direct WhatsApp orders ke liye shamil karein."
+      },
+      "wrongMenu": {
+        "title": "Menu Qeemat ya Time Masla",
+        "desc": "Galat dish price, deal ya khulne ke auqat ki ittila dein."
+      },
+      "noReply": {
+        "title": "Kitchen Jawab Nahi De Raha",
+        "desc": "Agar koi listed restaurant WhatsApp par jawab na de raha ho to hamein batayein."
+      },
+      "other": {
+        "title": "Doosra Sawal",
+        "desc": "Aam feedback, partnership ya website technical sawalat."
+      }
+    },
+    "fastestBadge": "Fastest",
+    "whatsappCardTitle": "WhatsApp Support",
+    "whatsappCardDesc": "Service auqat mein hamare numbers par seedha message ya call karein.",
+    "emailCardTitle": "Email Support",
+    "emailCardDesc": "Tafseeli sawalat, restaurant menus ya documents bhejne ke liye.",
+    "emailButton": "Email se Bhejein",
+    "locationCardTitle": "Service Region",
+    "locationAreaValue": "Timergara, Lower Dir, KPK",
+    "locationCardDesc": "Dir Food Lower Dir mein online kaam karta hai. Khana har restaurant khud tayyar kar ke deliver karta hai.",
+    "supportHoursValue": "Rozana · Subah 9:00 se Raat 11:00 tak",
+    "getDirections": "Map Dekhein",
+    "formEyebrow": "Inquiry Builder",
+    "formHeading": "Seedha Paigham Bhejein",
+    "formSubtitle": "Apni tafseelat bharein aur tayyar shuda message ek click mein WhatsApp ya Email par bhejein.",
+    "whatHappensNextTitle": "Agla Qadam Kya Hoga",
+    "nextSteps": {
+      "s1": "Aapka formatted message seedha WhatsApp mein khulega taake fori jawab mile.",
+      "s2": "Aap message copy kar ke Email par bhi bhej sakte hain."
+    },
+    "whatsappInquiryHeader": "*Dir Food Support Inquiry*",
+    "whatsappPartnerPrefill": "Assalam-o-Alaikum Dir Food — Main apna restaurant list karwana chahta hoon.",
+    "form": {
+      "nameLabel": "Pura Naam",
+      "namePlaceholder": "maslan Ahmad Khan",
+      "phoneLabel": "Phone / WhatsApp",
+      "phonePlaceholder": "03XX XXXXXXX",
+      "cityLabel": "Zila / Ilaqa",
+      "cityPlaceholder": "Apna ilaqah chunein",
+      "topicLabel": "Topic",
+      "topicPlaceholder": "Topic chunein",
+      "topics": {
+        "orderHelp": "Order ya restaurant madad",
+        "deliveryArea": "Delivery area ya fee sawal",
+        "listRestaurant": "Mera restaurant Dir Food par list karein",
+        "wrongMenu": "Galat menu qeemat ya status",
+        "noReply": "Restaurant WhatsApp par jawab nahi de raha",
+        "partnership": "Karobari partnership",
+        "other": "Doosra sawal"
+      },
+      "messageLabel": "Message",
+      "messagePlaceholder": "Apni baat likhein (kam az kam 10 huroof)...",
+      "charCount": "{count} huroof (min 10)",
+      "privacyNote": "Hum kabhi password, PIN ya bank card details nahi mangte.",
+      "submitButton": "WhatsApp par Bhejein",
+      "copyMessage": "Message Copy Karein",
+      "copied": "Copy ho gaya!",
+      "sendAnother": "Naya Message Likhein",
+      "errorName": "Kam az kam 2 huroof ka naam darj karein.",
+      "errorPhone": "Sahih 11-digit Pakistani mobile number (03XXXXXXXXX) darj karein.",
+      "errorCity": "Apna zila muntakhib karein.",
+      "errorTopic": "Koi topic muntakhib karein.",
+      "errorMessage": "Kam az kam 10 huroof ka message likhein.",
+      "successTitle": "Aapka message tayyar hai!",
+      "successBody": "Agar WhatsApp khud na khula ho to neeche diye gaye number ya Email ka intekhab karein."
+    },
+    "dinersEyebrow": "Diners ke Liye",
+    "dinersHeading": "Order mein Madad Chahiye?",
+    "dinersReasons": {
+      "r1": "Koi restaurant WhatsApp par zyada der tak jawab na de raha ho",
+      "r2": "Lower Dir ka koi mohalla area list mein maujood na ho",
+      "r3": "Kisi dish ki qeemat ya time galat nazar aa raha ho"
+    },
+    "viewFaqLink": "Madad & FAQs Dekhein",
+    "ownersEyebrow": "Restaurant Owners ke Liye",
+    "ownersHeading": "Lower Dir mein Restaurant hai?",
+    "ownersBody": "Apni dishes, deals, auqat aur mohallay ki delivery fees muqami gahakon ko dikhayein aur seedha WhatsApp par orders lein.",
+    "ownersCta": "WhatsApp par Apply Karein",
+    "portalLoginLink": "Owner Portal Login",
+    "faqEyebrow": "Fori Jawabat",
+    "faqTitle": "Contact & Support FAQs",
+    "faqSubtitle": "Rabta karne se pehle aam sawalat.",
+    "faqs": {
+      "q1": {
+        "q": "Dir Food support se rabte ka sabse tez tariqa kya hai?",
+        "a": "0302 9825213 ya 0348 4894115 par WhatsApp message sabse tez tariqa hai, ya jawadprogrammer@gmail.com / usmanbscs18@gmail.com par email karein."
+      },
+      "q2": {
+        "q": "Kya Dir Food khud khana deliver karta hai?",
+        "a": "Nahi, har restaurant khud khana tayyar kar ke apne ilaqon mein deliver karta hai."
+      },
+      "q3": {
+        "q": "WhatsApp screen khul gayi, kya order confirm ho gaya?",
+        "a": "Order tab confirm hota hai jab aap WhatsApp mein Send dabayein aur kitchen reply kare."
+      },
+      "q4": {
+        "q": "Kya naya mohalla shamil karne ki darkhwast kar sakte hain?",
+        "a": "Ji haan, upar form ya WhatsApp par apne mohallay aur tehsil ka naam bhejein."
+      },
+      "q5": {
+        "q": "Owners apna menu aur delivery fee kaise badalte hain?",
+        "a": "Approved owners apne Owner Portal mein login kar ke kisi bhi waqt update kar sakte hain."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Help & Frequently Asked Questions",
+    "metaDescription": "Dir Food par WhatsApp se khana order karne, delivery fees, Cash on Delivery aur restaurant list karne ke sawalat aur jawabat.",
+    "breadcrumbFaq": "Madad & FAQ",
+    "eyebrow": "Help Center",
+    "h1": "Help & Frequently Asked Questions",
+    "intro": "Khana order karne, delivery areas, Cash on Delivery aur restaurant shamil karne ke aasan jawabat.",
+    "searchPlaceholder": "Sawalat talash karein...",
+    "clearSearch": "Talash saaf karein",
+    "categoriesLabel": "FAQ Categories",
+    "emptyTitle": "Koi milta julta sawal nahi mila",
+    "emptyDesc": "Mukhtalif alfaaz azmayein ya seedha WhatsApp par rabta karein.",
+    "stillNeedHelpTitle": "Abhi bhi madad chahiye?",
+    "stillNeedHelpDesc": "Hamari muqami support team ko WhatsApp message karein ya contact form kholein.",
+    "whatsappCta": "WhatsApp par Baat Karein",
+    "contactCta": "Rabta Karein",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food — Mujhe ek sawal poochhna hai.",
+    "groups": {
+      "ordering": {
+        "title": "Ordering & Delivery",
+        "desc": "Browsing, cart, WhatsApp order bhejna aur Cash on Delivery.",
+        "link": "Restaurants Dekhein"
+      },
+      "menus": {
+        "title": "Menus, Deals & Areas",
+        "desc": "Portions, combo deals, minimum order aur area fees samjhein."
+      },
+      "owners": {
+        "title": "For Restaurant Owners",
+        "desc": "Apply karna, menu aur hours update karna.",
+        "link": "Restaurant Shamil Karein"
+      },
+      "safety": {
+        "title": "Privacy & Support",
+        "desc": "Aapke data ki hifazat aur support se rabta.",
+        "link": "Contact Page Kholein"
+      }
+    },
+    "items": {
+      "o1": {
+        "q": "Dir Food par khana kaise order karein?",
+        "a": "Apna mohalla chunein, restaurant se dishes cart mein daalein, address likhein aur WhatsApp par formatted message bhej dein."
+      },
+      "o2": {
+        "q": "Kya order ke liye account banana zaroori hai?",
+        "a": "Nahi, bina account aur app ke sab browser mein chalta hai."
+      },
+      "o3": {
+        "q": "WhatsApp mein Send dabana kyun zaroori hai?",
+        "a": "Dir Food message tayyar kar ke restaurant chat kholta hai; kitchen ko order tab milta hai jab aap Send press karein."
+      },
+      "o4": {
+        "q": "Payment kaise hoti hai?",
+        "a": "Cash on Delivery ke zariye khana milne par payment hoti hai."
+      },
+      "m1": {
+        "q": "Delivery fee aur minimum order kaise tay hota hai?",
+        "a": "Har restaurant khud apne har mohallay ke liye fee aur minimum order rakhta hai."
+      },
+      "m2": {
+        "q": "Kya ek cart mein do restaurants se order kar sakte hain?",
+        "a": "Nahi, ek waqt mein ek hi restaurant ka order banta hai."
+      },
+      "m3": {
+        "q": "Agar restaurant Closed dikhaye to?",
+        "a": "Matlab restaurant abhi opening hours se bahar hai ya temporary band hai."
+      },
+      "r1": {
+        "q": "Apna hotel ya restaurant kaise shamil karun?",
+        "a": "List Your Restaurant page par jayein ya WhatsApp par restaurant details bhejein."
+      },
+      "r2": {
+        "q": "Kya live hone se pehle review hota hai?",
+        "a": "Ji haan, admin review ke baad restaurant public hota hai."
+      },
+      "r3": {
+        "q": "Kya har mohallay ke liye alag delivery fee set kar sakte hain?",
+        "a": "Ji haan, Owner Portal mein har area ki fee aur min order alag set hota hai."
+      },
+      "s1": {
+        "q": "Mera naam, number aur address kaun dekhta hai?",
+        "a": "Sirf wahi restaurant jahan aap order bhejte hain aur zaroorat par support team."
+      },
+      "s2": {
+        "q": "Agar restaurant WhatsApp par reply na kare?",
+        "a": "Open hours mein call karein ya hamare Contact page par report karein."
+      },
+      "s3": {
+        "q": "Dir Food kaun si zabanein support karta hai?",
+        "a": "English, Urdu aur Pashto mukammal RTL ke sath."
+      }
+    }
+  },
+  "partnerPage": {
+    "metaTitle": "Partner With Dir Food | List Your Restaurant in Lower Dir",
+    "metaDescription": "Lower Dir mein apna hotel ya restaurant Dir Food par list karein aur seedha WhatsApp orders wasool karein.",
+    "breadcrumbPartner": "Restaurant Shamil Karein",
+    "eyebrow": "Restaurant Owners ke Liye",
+    "h1": "Apna Restaurant Online Layein",
+    "heroSub": "Timergara aur aas paas ke kharidaron tak saaf digital menu, deals, area delivery fees aur seedha WhatsApp ordering pohanchayein.",
+    "primaryCta": "WhatsApp par Apply Karein",
+    "portalCta": "Owner Portal Sign Up",
+    "secondaryCta": "Support se Rabta",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food — Main apna restaurant list karwana chahta hoon.",
+    "benefitsEyebrow": "Fawaid",
+    "benefitsHeading": "Muqami Restaurants ke Liye Tayyar",
+    "benefits": {
+      "b1": {
+        "title": "Seedhe WhatsApp Orders",
+        "desc": "Itemized orders seedhe aapke kitchen WhatsApp number par aate hain."
+      },
+      "b2": {
+        "title": "Area-Wise Delivery Control",
+        "desc": "Har mohallay ki alag fee aur minimum order asani se set karein."
+      },
+      "b3": {
+        "title": "Menus, Variants & Deals",
+        "desc": "Dishes, sizes, add-ons aur combo deals foran manage karein."
+      },
+      "b4": {
+        "title": "Hours & Busy Toggle",
+        "desc": "Weekly hours rakhein aur rush mein orders pause karein."
+      },
+      "b5": {
+        "title": "Reviewed Public Page",
+        "desc": "English, Urdu aur Pashto mein shareable restaurant storefront."
+      },
+      "b6": {
+        "title": "Dedicated Owner Dashboard",
+        "desc": "Mobile ya computer se sab kuch asaani se chalayein."
+      }
+    },
+    "stepsEyebrow": "Onboarding",
+    "stepsHeading": "5 Aasan Marahil Mein Shuru Karein",
+    "steps": {
+      "s1": "Owner Portal mein register karein ya WhatsApp par details bhejein.",
+      "s2": "Hamari team aapke restaurant ki tasdeeq karti hai.",
+      "s3": "Opening hours aur covered mohalle set karein.",
+      "s4": "Dishes, sizes, add-ons aur deals upload karein.",
+      "s5": "Publish karein aur WhatsApp orders haasil karein."
+    },
+    "requirementsEyebrow": "Sharaait",
+    "requirementsHeading": "Shamil Hone ke Liye Kya Zaroori Hai",
+    "requirements": {
+      "r1": "Lower Dir ya KPK mein active restaurant ya hotel.",
+      "r2": "Khulne ke auqat mein active WhatsApp number.",
+      "r3": "Sahih dish prices aur area delivery fees.",
+      "r4": "Khaana khatam hone par availability update karna."
+    },
+    "feesEyebrow": "Seedhe Mamlaat",
+    "feesHeading": "Direct Customer Payments",
+    "feesBody": "Customers Cash on Delivery seedha aapko ada karte hain. Listing aur subscription ki tafseelat onboarding mein wazeh batayi jati hain.",
+    "termsLink": "Terms of Service Padhein",
+    "faqEyebrow": "Sawalat",
+    "faqHeading": "Restaurant Owner FAQs",
+    "faqSubtitle": "Naye shamil hone wale owners ke aam sawalat.",
+    "faqs": {
+      "q1": {
+        "q": "Approval mein kitna waqt lagta hai?",
+        "a": "Registration ke baad hamari team jald az jald verify kar ke active kar deti hai."
+      },
+      "q2": {
+        "q": "Kya iske liye technical skill zaroori hai?",
+        "a": "Nahi, dashboard phone par bhi nihayat aasani se chalta hai."
+      },
+      "q3": {
+        "q": "Delivery aur riders kaun manage karta hai?",
+        "a": "Har restaurant apne riders aur delivery fees khud manage karta hai."
+      },
+      "q4": {
+        "q": "Kya rush mein orders band kar sakte hain?",
+        "a": "Ji haan, dashboard se ek tap mein availability pause ki ja sakti hai."
+      }
+    },
+    "bottomTitle": "Mazeed muqami orders ke liye tayyar hain?",
+    "bottomSubtitle": "WhatsApp par message karein ya Owner Portal par register karein."
+  },
+  "privacyPage": {
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "Dir Food aapki delivery details, optional naam aur phone aur cart data ki hifazat kaise karta hai.",
+    "eyebrow": "Legal & Privacy",
+    "h1": "Privacy Policy",
+    "effectiveDateLabel": "Effective date",
+    "effectiveDateValue": "14 December 2026",
+    "tocLabel": "Fehrist",
+    "intro": "Yeh policy batati hai ke Dir Food menus dekhne, WhatsApp order bhejne ya restaurant chalane par kaun si malumat leta aur kaise mahfooz rakhta hai.",
+    "highlights": {
+      "h1": "Account ki Zaroorat Nahi",
+      "h2": "Data Kabhi Farokht Nahi Hota",
+      "h3": "Sirf Chune Hue Kitchen Tak"
+    },
+    "sections": {
+      "who": {
+        "h": "Hum kaun hain",
+        "p1": "Dir Food Timergara, Balambat aur Lower Dir, KPK ke liye muqami food directory aur WhatsApp ordering platform hai."
+      },
+      "collect": {
+        "h": "Kya malumat jama hoti hai",
+        "p1": "Hum sirf wohi zaroori details lete hain jo order ya madad ke liye chahiye hon:",
+        "b1": "Checkout details: area, street landmark, optional directions, naam aur mobile number.",
+        "b2": "Restaurant accounts: owner details, profile, hours, menus, photos aur area fees.",
+        "b3": "Browser preferences: cart items, selected area, theme aur language.",
+        "b4": "Support & logs: basic server logs aur aapke bheje gaye support messages."
+      },
+      "use": {
+        "h": "Istemaal kaise hota hai",
+        "p1": "Order validate karne, reference code banane, restaurants publish karne aur spam rokne ke liye. Hum data kabhi sell nahi karte."
+      },
+      "sharing": {
+        "h": "Data sharing",
+        "p1": "Jab aap WhatsApp par order bhejte hain to sirf wahi restaurant aapke order ki tafseel wasool karta hai."
+      },
+      "storage": {
+        "h": "Local storage aur cookies",
+        "p1": "Aapka cart, language aur area save rakhne ke liye browser storage aur zaroori cookies istemaal hoti hain."
+      },
+      "retention": {
+        "h": "Data retention",
+        "p1": "Order reference records mehdood muddat tak aur restaurant data active listing tak rehta hai."
+      },
+      "choices": {
+        "h": "Aapke ikhtiyarat",
+        "p1": "Aap browser se apna data clear kar sakte hain ya Contact page par deletion darkhwast de sakte hain."
+      },
+      "changes": {
+        "h": "Tabdeeliyan",
+        "p1": "Policy update hone par upar di gayi effective date tabdeel ki jayegi."
+      }
+    },
+    "note": "Yeh aam samajh ke liye khulasa hai, baqaida qanooni mashwara nahi.",
+    "termsLink": "Terms of Service Padhein",
+    "contactLink": "Support se Rabta"
+  },
+  "termsPage": {
+    "metaTitle": "Terms of Service",
+    "metaDescription": "Dir Food istemaal karne ke qawaneen: Lower Dir mein WhatsApp food ordering aur Cash on Delivery sharaait.",
+    "eyebrow": "Legal Terms",
+    "h1": "Terms of Service",
+    "effectiveDateLabel": "Effective date",
+    "effectiveDateValue": "14 December 2026",
+    "tocLabel": "Fehrist",
+    "intro": "Menus dekhne, WhatsApp order bhejne ya restaurant list karne se pehle in sharaait ko ghaur se padhein.",
+    "highlights": {
+      "h1": "Seedhi Kitchen Delivery",
+      "h2": "Cash on Delivery",
+      "h3": "Reviewed Restaurants"
+    },
+    "sections": {
+      "what": {
+        "h": "Dir Food kya hai",
+        "p1": "Dir Food ek food discovery aur WhatsApp order tool hai jo muqami restaurants se jorta hai. Hum khana nahi pakate aur cash nahi rakhte."
+      },
+      "ordering": {
+        "h": "WhatsApp par order",
+        "p1": "Order tab receive hota hai jab aap WhatsApp mein Send karein aur restaurant uski tasdeeq kare."
+      },
+      "menus": {
+        "h": "Menus, deals aur fees",
+        "p1": "Qeematein, deals aur area delivery fees har restaurant khud tay karta hai."
+      },
+      "restaurants": {
+        "h": "Restaurant zimmedariyan",
+        "p1": "Restaurants ko sahih qeematein, hours aur waqt par jawab dena lazmi hai; galat listings hatai ja sakti hain."
+      },
+      "use": {
+        "h": "Sahih istemaal",
+        "p1": "Jhoote ya mazak ke orders, spam ya system ke galat istemaal ki ijazat nahi."
+      },
+      "content": {
+        "h": "Malkiyati huqooq",
+        "p1": "Menus aur logos unke malikon ki malkiyat hain aur Dir Food branding hamari hai."
+      },
+      "liability": {
+        "h": "Zimmedari ki had",
+        "p1": "Khane ke mayar, der ya transaction issues ke liye Dir Food qanoonan zimmedar nahi."
+      },
+      "changes": {
+        "h": "Updates & rabta",
+        "p1": "Sharaait waqt ke sath badal sakti hain. Sawalat ke liye Contact page istemaal karein."
+      }
+    },
+    "note": "Wazahat ke liye aasan terms; yeh qanooni mashwara nahi.",
+    "privacyLink": "Privacy Policy Padhein",
+    "contactLink": "Rabta Karein"
   }
 }

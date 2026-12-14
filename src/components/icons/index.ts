@@ -8,6 +8,7 @@ export {
   IconMapPin,
   IconSearch,
   IconChevronDown,
+  IconChevronsDown,
   IconChevronRight,
   IconArrowLeft,
   IconArrowRight,
@@ -25,5 +26,17 @@ export {
   IconScale,
   IconSquarePlus,
   IconUser,
-  IconFlame
+  IconFlame,
+  IconShieldCheck,
+  IconInfoCircle,
+  IconCircleCheck,
+  IconMail,
+  IconAlertTriangle,
+  IconHelpCircle,
+  IconCopy,
+  IconExternalLink,
+  IconToolsKitchen2,
+  IconTruckDelivery,
+  IconSparkles,
+  IconHeartHandshake
 } from '@tabler/icons-react';

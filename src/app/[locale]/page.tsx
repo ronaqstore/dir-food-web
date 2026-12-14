@@ -6,16 +6,22 @@ import { DirectoryView } from '@/features/directory/components/directory-view';
 import {
   IconBuildingStore,
   IconMapPin,
-  IconBrandWhatsapp,
   IconChevronRight
 } from '@/components/icons';
 import type { HomePageProps } from '@/types/pages';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('brand');
+  const title = t('name');
+  const description = t('tagline');
   return {
-    title: t('name'),
-    description: t('tagline')
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website'
+    }
   };
 }
 
@@ -71,24 +77,6 @@ export default async function HomePage({ params, searchParams }: HomePageProps) 
         </div>
 
         <DirectoryView />
-      </section>
-
-      <section className='rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4'>
-        <div className='flex items-center gap-4 text-center sm:text-start flex-col sm:flex-row'>
-          <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-600'>
-            <IconBrandWhatsapp className='h-6 w-6' />
-          </div>
-          <div>
-            <h3 className='font-bold text-foreground'>{t('brand.orderDirect')}</h3>
-            <p className='text-xs text-muted-foreground'>{t('brand.orderDirectSubtitle')}</p>
-          </div>
-        </div>
-        <Link
-          href='/restaurants'
-          className='inline-flex h-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 transition-colors'
-        >
-          {t('directory.browseMenu')}
-        </Link>
       </section>
     </div>
   );

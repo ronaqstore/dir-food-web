@@ -12,6 +12,34 @@ export interface PublicArea {
   slug: string;
 }
 
+export interface PublicLookupMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasMore: boolean;
+}
+
+export interface QueryPublicLookupParams {
+  page?: number;
+  limit?: number;
+  q?: string;
+}
+
+export interface QueryPublicAreasParams extends QueryPublicLookupParams {
+  cityId?: string;
+}
+
+export interface PaginatedCitiesResponse {
+  data: PublicCity[];
+  meta: PublicLookupMeta;
+}
+
+export interface PaginatedAreasResponse {
+  data: PublicArea[];
+  meta: PublicLookupMeta;
+}
+
 export interface PublicCuisine {
   id: string;
   name: string;

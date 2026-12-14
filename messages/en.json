@@ -4,8 +4,6 @@
     "tagline": "Discover local restaurants and order via WhatsApp in Lower Dir",
     "regionBadge": "Timergara & Lower Dir",
     "province": "Khyber Pakhtunkhwa",
-    "orderDirect": "Direct WhatsApp Ordering",
-    "orderDirectSubtitle": "No account or app install required. Pick your meals and send directly to the kitchen on WhatsApp.",
     "support": "Support & Inquiries:",
     "copyright": "© 2026 Dir Food. Timergara, Lower Dir, Khyber Pakhtunkhwa."
   },
@@ -20,6 +18,8 @@
   "nav": {
     "home": "Home",
     "restaurants": "Restaurants",
+    "about": "About Us",
+    "contact": "Contact",
     "cart": "Cart",
     "orders": "Requests",
     "login": "Login",
@@ -259,6 +259,610 @@
     "notFound": "Page Not Found",
     "notFoundDesc": "The page you are looking for does not exist or has been moved.",
     "close": "Close",
-    "more": "more"
+    "more": "more",
+    "searchPlaceholder": "Search...",
+    "loadMore": "Load More",
+    "loadingMore": "Loading...",
+    "showingOf": "Showing {count} of {total}",
+    "allLoaded": "All results loaded",
+    "noResults": "No matching results",
+    "clearSelection": "Clear selection",
+    "loadNextItems": "Load {count} more",
+    "nextBatch": "+{count}",
+    "showingRatio": "{showing} / {total}"
+  },
+  "aria": {
+    "breadcrumb": "Breadcrumb"
+  },
+  "footer": {
+    "trustBadge": "Verified Local Restaurants · Direct WhatsApp",
+    "discoverTitle": "Discover",
+    "supportTitle": "Support",
+    "companyTitle": "Company",
+    "partnersTitle": "For Restaurants",
+    "linkHowToOrder": "How It Works",
+    "linkFaq": "Help & FAQ",
+    "linkContactUs": "Contact Us",
+    "linkSafetyTips": "Order Safety Tips",
+    "linkAboutUs": "About Us",
+    "linkOurStory": "Our Story",
+    "linkPrivacy": "Privacy Policy",
+    "linkTerms": "Terms of Service",
+    "linkListRestaurant": "List Your Restaurant",
+    "linkPartnerInquiry": "Partner Support",
+    "linkOwnerPortal": "Owner Portal Login",
+    "backToTop": "Back to top"
+  },
+  "aboutPage": {
+    "metaTitle": "About Dir Food | Local Food Discovery & WhatsApp Ordering",
+    "metaDescription": "Dir Food connects diners in Timergara and Lower Dir with local restaurants. Browse real menus, check neighborhood delivery fees, and order directly on WhatsApp.",
+    "breadcrumbAbout": "About Us",
+    "heroBadge": "Lower Dir Food Directory",
+    "h1": "About Dir Food",
+    "lead": "Connecting diners across Timergara and Lower Dir with real restaurant menus, upfront delivery area fees, and direct kitchen ordering on WhatsApp — with no customer account needed.",
+    "ctaRestaurants": "Browse Restaurants",
+    "ctaPartner": "List Your Restaurant",
+    "ctaWhatsApp": "Chat on WhatsApp",
+    "spotlightTitle": "Dir Food Directory",
+    "heroVisualCaption": "Timergara · Lower Dir · Khyber Pakhtunkhwa",
+    "heroHighlights": {
+      "pill1": "Verified Local Menus",
+      "pill2": "No Login Required",
+      "pill3": "Upfront Area Fees",
+      "pill4": "Cash on Delivery"
+    },
+    "statsHeading": "Dir Food at a glance",
+    "statRestaurants": "Active Restaurants",
+    "statCities": "Districts Served",
+    "statLanguagesLabel": "Languages Supported",
+    "statLanguagesValue": "English · اردو · پښتو",
+    "factAccountLabel": "Customer Account",
+    "factAccountValue": "No Account Needed",
+    "factOrderingLabel": "Order Flow",
+    "factOrderingValue": "Direct WhatsApp",
+    "factVerifiedLabel": "Directory Standard",
+    "factVerifiedValue": "Admin-Reviewed Kitchens",
+    "storyEyebrow": "Our Mission",
+    "storyHeading": "Our Story & Mission",
+    "storySubtitle": "Built to make local food ordering in Lower Dir clear, fast, and dependable.",
+    "problemTitle": "The Challenge",
+    "problemBody": "Ordering a meal locally often meant searching for outdated phone numbers, asking over voice calls what dishes are available, and guessing delivery charges or minimum order rules.",
+    "solutionTitle": "How We Solve It",
+    "solutionBody": "Dir Food puts verified local restaurant menus, deals, opening hours, and neighborhood delivery charges in one clean directory so you send a clear itemized order directly to the kitchen.",
+    "howEyebrow": "How It Works",
+    "howHeading": "Simple for Diners & Restaurant Owners",
+    "howSubtitle": "Designed around how food orders naturally work across Timergara and Lower Dir.",
+    "buyersTrackTitle": "For Customers",
+    "buyerSteps": {
+      "b1": {
+        "title": "Select Your Area",
+        "desc": "Pick your neighborhood in Lower Dir to see restaurants delivering to your doorstep."
+      },
+      "b2": {
+        "title": "Build Your Meal",
+        "desc": "Explore fresh dishes, sizes, add-ons, and special deals with transparent prices."
+      },
+      "b3": {
+        "title": "Send via WhatsApp",
+        "desc": "Register your order intent in one tap and send the formatted order straight to the kitchen."
+      },
+      "b4": {
+        "title": "Pay on Delivery",
+        "desc": "The restaurant prepares your food and collects Cash on Delivery at your doorstep."
+      }
+    },
+    "ownersTrackTitle": "For Restaurant Owners",
+    "ownerSteps": {
+      "o1": {
+        "title": "Apply Online",
+        "desc": "Submit your restaurant profile or reach out to our team on WhatsApp."
+      },
+      "o2": {
+        "title": "Get Reviewed",
+        "desc": "Our platform team verifies restaurant details before publishing publicly."
+      },
+      "o3": {
+        "title": "Publish Menu & Areas",
+        "desc": "Configure categories, deals, opening hours, and delivery fees per neighborhood."
+      },
+      "o4": {
+        "title": "Receive Direct Orders",
+        "desc": "Receive clean, itemized customer orders directly on your kitchen WhatsApp."
+      }
+    },
+    "whyEyebrow": "Why Dir Food",
+    "whyHeading": "Built for Local Dining in Lower Dir",
+    "whySubtitle": "Focused on speed, clear pricing, and direct communication with neighborhood kitchens.",
+    "values": {
+      "v1": {
+        "title": "Real Kitchen Menus",
+        "desc": "Dishes, sizes, add-ons, and combo deals managed directly by local restaurant teams."
+      },
+      "v2": {
+        "title": "Neighborhood Delivery Clarity",
+        "desc": "See area coverage, delivery fees, and minimum order requirements before you check out."
+      },
+      "v3": {
+        "title": "Reviewed Restaurants",
+        "desc": "Every listed hotel, cafe, and kitchen is approved by admins before appearing to diners."
+      },
+      "v4": {
+        "title": "Direct WhatsApp Kitchen Link",
+        "desc": "No account registration, passwords, or complicated online checkout steps."
+      },
+      "v5": {
+        "title": "Multilingual Support",
+        "desc": "Browse effortlessly in English, Urdu, or Pashto with full RTL layout support."
+      },
+      "v6": {
+        "title": "Built for Timergara & KPK",
+        "desc": "Tailored to local landmarks, streets, and neighborhood delivery across Lower Dir."
+      }
+    },
+    "trustEyebrow": "Trust & Safety",
+    "trustHeading": "Verification & Ordering Safety",
+    "trustSubtitle": "Every restaurant passes manual review before appearing in the public directory.",
+    "trustBody": "Dir Food connects you directly with independent restaurants. We review restaurant profiles before publishing, keep active opening hours visible, and never collect advance online card payments on behalf of kitchens.",
+    "safetyTipsTitle": "Helpful Ordering Reminders",
+    "safetyTips": {
+      "tip1": "Double-check your selected neighborhood, landmark, and itemized total before tapping Send in WhatsApp.",
+      "tip2": "Wait for the kitchen to reply and confirm preparation and rider delivery time.",
+      "tip3": "Pay Cash on Delivery directly when your meal arrives and verify your order reference code."
+    },
+    "whereEyebrow": "Service Coverage",
+    "whereHeading": "Serving Timergara & Lower Dir",
+    "whereSubtitle": "Expanding neighborhood coverage across local towns and markets in Khyber Pakhtunkhwa.",
+    "exploreEyebrow": "Quick Directory",
+    "exploreHeading": "Explore Dir Food",
+    "quickRestaurants": "Browse Restaurants",
+    "quickFaq": "Read Help & FAQs",
+    "quickPartner": "List Your Restaurant",
+    "quickContact": "Contact Support",
+    "faqEyebrow": "Common Questions",
+    "faqTitle": "Frequently Asked Questions",
+    "faqSubtitle": "Clear answers about ordering food and partnering with Dir Food.",
+    "faqs": {
+      "q1": {
+        "q": "What is Dir Food?",
+        "a": "Dir Food is an online local food discovery and WhatsApp ordering platform serving Timergara, Balambat, and Lower Dir. Diners browse live menus and send formatted orders directly to the restaurant."
+      },
+      "q2": {
+        "q": "Do I need an account or mobile app to order?",
+        "a": "No. You do not need to create an account or install an app. Pick your neighborhood, add dishes to your cart, and send your order directly on WhatsApp."
+      },
+      "q3": {
+        "q": "How does payment work?",
+        "a": "Orders are paid via Cash on Delivery directly to the restaurant or rider when your meal arrives. Dir Food does not hold or process customer card payments."
+      },
+      "q4": {
+        "q": "Are restaurants reviewed before appearing?",
+        "a": "Yes. Each restaurant application is reviewed and approved by our admin team before becoming visible in the public directory."
+      },
+      "q5": {
+        "q": "How can a restaurant join Dir Food?",
+        "a": "Visit our List Your Restaurant page or message our support team on WhatsApp to register your restaurant and configure your menu and delivery areas."
+      }
+    },
+    "contactStripTitle": "Have a question or want to add your restaurant?",
+    "contactSubtitle": "Message our local support team directly on WhatsApp or open the contact form.",
+    "contactStripLink": "Contact Us",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food Support — I have a question about Dir Food."
+  },
+  "contactPage": {
+    "metaTitle": "Contact Dir Food | WhatsApp & Email Support",
+    "metaDescription": "Reach Dir Food on WhatsApp (0302 9825213 or 0348 4894115) or email. Get help with food orders, delivery neighborhoods, or listing your restaurant in Lower Dir.",
+    "breadcrumbContact": "Contact Us",
+    "heroBadge": "WhatsApp & Email Support",
+    "h1": "Contact Dir Food",
+    "intro": "Need help with an order, a delivery neighborhood, or listing your restaurant? Reach our team directly on WhatsApp or use the quick inquiry builder below.",
+    "heroSendMessage": "Compose Inquiry",
+    "whatsappTopicPrefix": "Assalam-o-Alaikum Dir Food Support",
+    "topicHubEyebrow": "Help Hub",
+    "topicHubHeading": "How can we help you today?",
+    "topicHubSubtitle": "Choose a topic to pre-fill the inquiry form below, or start a direct WhatsApp chat.",
+    "topicTiles": {
+      "orderHelp": {
+        "title": "Order or Restaurant Help",
+        "desc": "Questions about placing an order, tracking a reference code, or menu options."
+      },
+      "deliveryArea": {
+        "title": "Delivery Area & Fees",
+        "desc": "Ask about neighborhood coverage in Lower Dir or request a missing area."
+      },
+      "listRestaurant": {
+        "title": "List My Restaurant",
+        "desc": "Onboard your hotel, cafe, or kitchen to receive direct WhatsApp orders."
+      },
+      "wrongMenu": {
+        "title": "Menu Price or Status Issue",
+        "desc": "Report an outdated dish price, broken deal, or incorrect opening hours."
+      },
+      "noReply": {
+        "title": "Kitchen Not Replying",
+        "desc": "Let us know if a listed restaurant has not responded to your WhatsApp order."
+      },
+      "other": {
+        "title": "Other Inquiry",
+        "desc": "General feedback, partnerships, or website technical questions."
+      }
+    },
+    "fastestBadge": "Fastest",
+    "whatsappCardTitle": "WhatsApp Support",
+    "whatsappCardDesc": "Message or call our support numbers directly during service hours.",
+    "emailCardTitle": "Email Support",
+    "emailCardDesc": "Send detailed inquiries, restaurant menus, or partnership documents.",
+    "emailButton": "Send via Email",
+    "locationCardTitle": "Service Region",
+    "locationAreaValue": "Timergara, Lower Dir, KPK",
+    "locationCardDesc": "Dir Food operates online across Lower Dir neighborhoods. Food preparation and delivery are fulfilled directly by each listed restaurant.",
+    "supportHoursValue": "Daily · 9:00 AM – 11:00 PM PKT",
+    "getDirections": "View Service Map",
+    "formEyebrow": "Inquiry Builder",
+    "formHeading": "Send a Direct Inquiry",
+    "formSubtitle": "Fill in your details below to open a formatted message with our support team on WhatsApp or Email.",
+    "whatHappensNextTitle": "What happens next",
+    "nextSteps": {
+      "s1": "Your formatted message opens directly in WhatsApp so you get a fast reply.",
+      "s2": "You can also copy the message or switch to Email anytime."
+    },
+    "whatsappInquiryHeader": "*Dir Food Support Inquiry*",
+    "whatsappPartnerPrefill": "Assalam-o-Alaikum Dir Food — I would like to list my restaurant.",
+    "form": {
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g., Ahmad Khan",
+      "phoneLabel": "Phone / WhatsApp",
+      "phonePlaceholder": "03XX XXXXXXX",
+      "cityLabel": "District / Area",
+      "cityPlaceholder": "Select your district",
+      "topicLabel": "Topic",
+      "topicPlaceholder": "Select a topic",
+      "topics": {
+        "orderHelp": "Order or restaurant help",
+        "deliveryArea": "Delivery area or fee question",
+        "listRestaurant": "List my restaurant on Dir Food",
+        "wrongMenu": "Outdated menu price or status",
+        "noReply": "Restaurant not replying on WhatsApp",
+        "partnership": "Business or local partnership",
+        "other": "Other question"
+      },
+      "messageLabel": "Message",
+      "messagePlaceholder": "Describe how we can help (at least 10 characters)...",
+      "charCount": "{count} chars (min 10)",
+      "privacyNote": "We never ask for passwords, PIN codes, or bank card details.",
+      "submitButton": "Send Inquiry on WhatsApp",
+      "copyMessage": "Copy Message",
+      "copied": "Copied!",
+      "sendAnother": "Edit or Compose Another Message",
+      "errorName": "Please enter at least 2 characters for your name.",
+      "errorPhone": "Enter a valid 11-digit Pakistani mobile number (03XXXXXXXXX).",
+      "errorCity": "Please select your district.",
+      "errorTopic": "Please choose a topic.",
+      "errorMessage": "Please enter at least 10 characters in your message.",
+      "successTitle": "Your inquiry is ready!",
+      "successBody": "If WhatsApp did not open automatically, choose any WhatsApp number or Email option below."
+    },
+    "dinersEyebrow": "For Diners",
+    "dinersHeading": "Need Help With an Order?",
+    "dinersReasons": {
+      "r1": "A restaurant is taking too long to reply on WhatsApp",
+      "r2": "A neighborhood in Lower Dir is missing from the area selector",
+      "r3": "A dish price, deal, or opening status needs correction"
+    },
+    "viewFaqLink": "Browse Help & FAQs",
+    "ownersEyebrow": "For Restaurant Owners",
+    "ownersHeading": "Own a Restaurant in Lower Dir?",
+    "ownersBody": "Showcase your dishes, daily deals, opening hours, and delivery areas to hungry local customers and receive orders directly on WhatsApp.",
+    "ownersCta": "Apply on WhatsApp",
+    "portalLoginLink": "Owner Portal Login",
+    "faqEyebrow": "Quick Answers",
+    "faqTitle": "Contact & Support FAQs",
+    "faqSubtitle": "Common questions before reaching out to support.",
+    "faqs": {
+      "q1": {
+        "q": "What is the fastest way to reach Dir Food support?",
+        "a": "Messaging us on WhatsApp at 0302 9825213 or 0348 4894115 is the fastest way to get a response, or email jawadprogrammer@gmail.com / usmanbscs18@gmail.com."
+      },
+      "q2": {
+        "q": "Do you deliver the food yourselves?",
+        "a": "No. Each listed restaurant prepares the meal and manages delivery for its selected neighborhoods and fees."
+      },
+      "q3": {
+        "q": "My WhatsApp order screen opened, is my order confirmed?",
+        "a": "Your order reaches the restaurant only after you press Send inside WhatsApp and the kitchen confirms your message."
+      },
+      "q4": {
+        "q": "Can I request a missing neighborhood in Lower Dir?",
+        "a": "Yes. Send your neighborhood name and tehsil using the form above or on WhatsApp, and our team can review adding it."
+      },
+      "q5": {
+        "q": "How do restaurant owners update menus or delivery fees?",
+        "a": "Approved owners can sign in to the Owner Portal anytime to manage dishes, deals, hours, and neighborhood delivery charges."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Help & Frequently Asked Questions",
+    "metaDescription": "Answers about ordering food via WhatsApp on Dir Food, neighborhood delivery fees, Cash on Delivery, and onboarding your restaurant in Lower Dir.",
+    "breadcrumbFaq": "Help & FAQ",
+    "eyebrow": "Help Center",
+    "h1": "Help & Frequently Asked Questions",
+    "intro": "Find quick answers about ordering food, delivery neighborhoods, Cash on Delivery, and managing a restaurant on Dir Food.",
+    "searchPlaceholder": "Search questions...",
+    "clearSearch": "Clear search",
+    "categoriesLabel": "FAQ Categories",
+    "emptyTitle": "No matching questions found",
+    "emptyDesc": "Try a different keyword or reach out to our team directly on WhatsApp.",
+    "stillNeedHelpTitle": "Still have a question?",
+    "stillNeedHelpDesc": "Message our local support team on WhatsApp or compose an inquiry anytime.",
+    "whatsappCta": "Chat on WhatsApp",
+    "contactCta": "Contact Us",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food — I need help with a question.",
+    "groups": {
+      "ordering": {
+        "title": "Ordering & Delivery",
+        "desc": "How browsing, cart building, WhatsApp handoff, and Cash on Delivery work.",
+        "link": "Browse Restaurants"
+      },
+      "menus": {
+        "title": "Menus, Deals & Areas",
+        "desc": "Understanding portions, combo deals, minimum orders, and neighborhood fees."
+      },
+      "owners": {
+        "title": "For Restaurant Owners",
+        "desc": "Applying to join, managing dishes and hours, and receiving customer orders.",
+        "link": "List Your Restaurant"
+      },
+      "safety": {
+        "title": "Privacy & Support",
+        "desc": "How your order details are handled and when to contact platform support.",
+        "link": "Open Contact Page"
+      }
+    },
+    "items": {
+      "o1": {
+        "q": "How do I order food on Dir Food?",
+        "a": "Choose your delivery neighborhood, open a restaurant menu, add dishes or deals to your cart, fill in your landmark and contact info, and tap Confirm & Order via WhatsApp to send the formatted message to the kitchen."
+      },
+      "o2": {
+        "q": "Do I need an account or password to place an order?",
+        "a": "No customer account or app download is required. Everything works right in your browser with your cart and area saved locally on your device."
+      },
+      "o3": {
+        "q": "Why must I press Send inside WhatsApp?",
+        "a": "Dir Food prepares your structured order message and reference code, then opens your selected restaurant's WhatsApp chat. The kitchen receives your order when you hit Send."
+      },
+      "o4": {
+        "q": "What payment methods are accepted?",
+        "a": "Orders on Dir Food use Cash on Delivery unless you arrange another direct method with the restaurant inside WhatsApp."
+      },
+      "m1": {
+        "q": "How are delivery fees and minimum orders calculated?",
+        "a": "Each restaurant sets its own delivery fee and minimum order amount per neighborhood. Select your area first to see exact eligibility and delivery charges."
+      },
+      "m2": {
+        "q": "Can I order from two restaurants in one cart?",
+        "a": "No. Because orders go directly to a single restaurant's WhatsApp kitchen, each cart holds dishes from one restaurant at a time."
+      },
+      "m3": {
+        "q": "What if a restaurant is marked Closed?",
+        "a": "Closed restaurants are outside their configured opening hours or temporarily unavailable. You can still inspect their menu and check when they reopen."
+      },
+      "r1": {
+        "q": "How do I add my hotel or restaurant to Dir Food?",
+        "a": "Visit our List Your Restaurant page, apply via the Owner Portal, or message us on WhatsApp with your restaurant name, district, and contact number."
+      },
+      "r2": {
+        "q": "Are restaurants verified before going live?",
+        "a": "Yes. Our team reviews new restaurant registrations before approving and publishing them to customers."
+      },
+      "r3": {
+        "q": "Can I customize prices per delivery neighborhood?",
+        "a": "Yes. Restaurant owners can toggle which neighborhoods they deliver to and assign specific delivery fees and minimum orders for each area."
+      },
+      "s1": {
+        "q": "Who sees my name, phone number, and landmark?",
+        "a": "Only the restaurant you place your order with receives your delivery details via WhatsApp and order intent records, plus platform support if you ask us for help."
+      },
+      "s2": {
+        "q": "What should I do if a restaurant does not reply on WhatsApp?",
+        "a": "If a kitchen does not respond within a few minutes during open hours, try calling them or let our support team know via the Contact page."
+      },
+      "s3": {
+        "q": "Which languages does Dir Food support?",
+        "a": "Dir Food supports English, Urdu, and Pashto with full RTL layout support."
+      }
+    }
+  },
+  "partnerPage": {
+    "metaTitle": "Partner With Dir Food | List Your Restaurant in Lower Dir",
+    "metaDescription": "Own a restaurant, hotel, or fast-food spot in Lower Dir? Publish your menu, deals, and neighborhood delivery charges on Dir Food and get direct WhatsApp orders.",
+    "breadcrumbPartner": "List Your Restaurant",
+    "eyebrow": "For Restaurant Owners",
+    "h1": "Bring Your Restaurant Kitchen Online in Lower Dir",
+    "heroSub": "Reach hungry diners in Timergara and nearby neighborhoods with a clean digital menu, custom deals, clear delivery area fees, and zero per-order app friction.",
+    "primaryCta": "Apply on WhatsApp",
+    "portalCta": "Owner Portal Sign Up",
+    "secondaryCta": "Contact Support",
+    "whatsappPrefill": "Assalam-o-Alaikum Dir Food — I want to list my restaurant on Dir Food.",
+    "benefitsEyebrow": "Why Partner With Us",
+    "benefitsHeading": "Built Around Local Restaurant Operations",
+    "benefits": {
+      "b1": {
+        "title": "Direct WhatsApp Kitchen Orders",
+        "desc": "Customers send structured itemized orders straight to your restaurant WhatsApp number."
+      },
+      "b2": {
+        "title": "Area-Wise Delivery Control",
+        "desc": "Choose exactly which neighborhoods you serve and configure delivery fees and minimum orders."
+      },
+      "b3": {
+        "title": "Menus, Variants & Deals",
+        "desc": "Showcase single dishes, portion sizes, add-ons, and featured combo deals easily."
+      },
+      "b4": {
+        "title": "Hours & Busy-Mode Toggle",
+        "desc": "Set weekly opening hours and pause availability instantly during rush hours."
+      },
+      "b5": {
+        "title": "Reviewed Public Presence",
+        "desc": "Your verified restaurant storefront gets a shareable link in English, Urdu, and Pashto."
+      },
+      "b6": {
+        "title": "Dedicated Owner Dashboard",
+        "desc": "Manage categories, menu items, delivery neighborhoods, and order intents from any device."
+      }
+    },
+    "stepsEyebrow": "Onboarding Flow",
+    "stepsHeading": "Go Live in 5 Simple Steps",
+    "steps": {
+      "s1": "Register in the Owner Portal or message our team on WhatsApp with your restaurant details.",
+      "s2": "Our team reviews and activates your restaurant profile.",
+      "s3": "Set your weekly opening hours and covered delivery neighborhoods.",
+      "s4": "Upload dishes, sizes, add-ons, and special combo deals.",
+      "s5": "Publish your storefront and start receiving itemized WhatsApp orders."
+    },
+    "requirementsEyebrow": "Listing Standards",
+    "requirementsHeading": "What You Need to Join",
+    "requirements": {
+      "r1": "An active restaurant, hotel, cafe, or kitchen serving customers in Lower Dir or KPK.",
+      "r2": "An active WhatsApp number monitored during your opening hours.",
+      "r3": "Accurate dish prices, portion options, and delivery area fees.",
+      "r4": "Honest food availability updates when items sell out."
+    },
+    "feesEyebrow": "Simple Terms",
+    "feesHeading": "Direct Customer Payments",
+    "feesBody": "Customers pay you directly in cash on delivery. Dir Food never intercepts customer cash or takes complicated payment gateway holds. Subscription and listing terms are shared transparently during onboarding.",
+    "termsLink": "Read Terms of Service",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Restaurant Owner FAQs",
+    "faqSubtitle": "Answers for hotel managers and kitchen owners joining Dir Food.",
+    "faqs": {
+      "q1": {
+        "q": "How long does restaurant approval take?",
+        "a": "Once you submit your registration or contact us on WhatsApp, our admin team typically reviews and activates verified local restaurants quickly."
+      },
+      "q2": {
+        "q": "Do I need technical skills to manage my menu?",
+        "a": "No. The Owner Dashboard is designed to work smoothly from mobile or desktop browsers so you can edit prices, deals, and stock availability in seconds."
+      },
+      "q3": {
+        "q": "Who handles riders and delivery fees?",
+        "a": "You manage your own riders or pickup service and collect delivery fees directly as configured for each neighborhood."
+      },
+      "q4": {
+        "q": "Can I temporarily pause orders if our kitchen is busy?",
+        "a": "Yes. You can toggle availability from your dashboard anytime with an optional status note for customers."
+      }
+    },
+    "bottomTitle": "Ready to get more local orders?",
+    "bottomSubtitle": "Message our team on WhatsApp or register directly through the Owner Portal."
+  },
+  "privacyPage": {
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "How Dir Food handles your delivery landmark, optional name and phone number, cart preferences, and restaurant listing details.",
+    "eyebrow": "Legal & Privacy",
+    "h1": "Privacy Policy",
+    "effectiveDateLabel": "Effective date",
+    "effectiveDateValue": "14 December 2026",
+    "tocLabel": "Contents",
+    "intro": "This policy explains clearly what information Dir Food collects when you browse menus, place a WhatsApp order, contact support, or manage a restaurant profile.",
+    "highlights": {
+      "h1": "No Customer Account Needed",
+      "h2": "We Never Sell Personal Data",
+      "h3": "Shared Only With Your Chosen Kitchen"
+    },
+    "sections": {
+      "who": {
+        "h": "Who we are",
+        "p1": "Dir Food is an online local food discovery and WhatsApp ordering platform serving Timergara, Balambat, and Lower Dir, Khyber Pakhtunkhwa, Pakistan."
+      },
+      "collect": {
+        "h": "What information we collect",
+        "p1": "We only collect the minimum details required to route your food order or support inquiry accurately:",
+        "b1": "Checkout details: your selected delivery area, street landmark, optional directions, optional name, and optional mobile number to generate your order reference code and WhatsApp summary.",
+        "b2": "Restaurant owner accounts: owner name, phone number, restaurant profile details, opening hours, menus, photos, and delivery neighborhood fees.",
+        "b3": "Device preferences: your selected cart items, delivery neighborhood, UI theme, and language stored locally in browser storage/cookies.",
+        "b4": "Support & technical data: basic server logs and any inquiry details you choose to send our team on WhatsApp or Email."
+      },
+      "use": {
+        "h": "How we use information",
+        "p1": "We use this information to validate cart pricing and delivery eligibility, generate order reference records, verify and publish restaurant storefronts, prevent spam/abuse, and respond to support requests. We never sell personal data."
+      },
+      "sharing": {
+        "h": "Sharing with restaurants and service providers",
+        "p1": "When you submit an order and tap Send in WhatsApp, the selected restaurant receives your itemized order, landmark, and contact details so they can prepare and deliver your food. Essential infrastructure providers (such as cloud hosting and image storage) only process data as needed to run the platform."
+      },
+      "storage": {
+        "h": "Local storage and cookies",
+        "p1": "We use browser storage and essential locale/theme cookies so your selected delivery neighborhood, cart dishes, and chosen language persist across page refreshes. You can clear browser storage or disable cookies at any time."
+      },
+      "retention": {
+        "h": "Data retention",
+        "p1": "Public order intent summaries remain accessible via their unique reference link for limited operational lookup, while active restaurant listings remain retained as long as the restaurant stays listed on Dir Food."
+      },
+      "choices": {
+        "h": "Your choices & deletion requests",
+        "p1": "You can clear your cart and local delivery area directly in your browser anytime, or reach out via our Contact page to request correction or removal of restaurant or inquiry records."
+      },
+      "changes": {
+        "h": "Children & policy updates",
+        "p1": "Dir Food is intended for general restaurant ordering and merchant use. We may update this Privacy Policy over time and update the effective date shown above."
+      }
+    },
+    "note": "This page provides a clear, plain-language summary of Dir Food data practices and does not constitute formal legal counsel.",
+    "termsLink": "Read Terms of Service",
+    "contactLink": "Contact Support"
+  },
+  "termsPage": {
+    "metaTitle": "Terms of Service",
+    "metaDescription": "Rules for using Dir Food: ordering from local Lower Dir restaurants via WhatsApp, Cash on Delivery, menu accuracy, and merchant standards.",
+    "eyebrow": "Legal Terms",
+    "h1": "Terms of Service",
+    "effectiveDateLabel": "Effective date",
+    "effectiveDateValue": "14 December 2026",
+    "tocLabel": "Contents",
+    "intro": "Please read these terms carefully before browsing local restaurant menus, placing WhatsApp food orders, or listing a restaurant on Dir Food.",
+    "highlights": {
+      "h1": "Direct Kitchen Fulfillment",
+      "h2": "Cash on Delivery",
+      "h3": "Reviewed Restaurant Listings"
+    },
+    "sections": {
+      "what": {
+        "h": "What Dir Food is",
+        "p1": "Dir Food is an online directory and order-formatting tool that connects diners with independent local restaurants in Lower Dir and surrounding areas. Dir Food does not cook food, employ delivery riders, or hold customer cash payments."
+      },
+      "ordering": {
+        "h": "Placing orders on WhatsApp",
+        "p1": "Submitting checkout creates an order reference and opens WhatsApp with your formatted meal details. Your order is not received or accepted until you send the message and the restaurant confirms preparation and delivery directly with you."
+      },
+      "menus": {
+        "h": "Menus, deals & delivery fees",
+        "p1": "Dish prices, portion options, combo deals, minimum order requirements, and neighborhood delivery fees are set by each restaurant. While Dir Food validates active catalog totals before checkout, kitchens may occasionally adjust item availability or delivery confirmation directly in chat."
+      },
+      "restaurants": {
+        "h": "Restaurant owner obligations",
+        "p1": "Listed restaurants must provide truthful dish descriptions, up-to-date prices, accurate opening hours, and respond promptly to customer WhatsApp orders. We review onboarding requests and may pause, edit, or remove restaurants that provide misleading pricing or fail quality standards."
+      },
+      "use": {
+        "h": "Acceptable use",
+        "p1": "You agree not to submit fake or prank food orders, spam restaurants or support numbers, scrape content automatically, or misuse the platform for unlawful activity."
+      },
+      "content": {
+        "h": "Intellectual property",
+        "p1": "Restaurant names, logos, menus, and dish photographs belong to their respective owners. Dir Food platform design, branding, and site copy belong to Dir Food."
+      },
+      "liability": {
+        "h": "Disclaimers & limitation of liability",
+        "p1": "The service is provided on an \"as is\" basis. To the extent permitted by law, Dir Food is not liable for food quality, kitchen delays, inaccurate merchant stock, or disputes between diners and restaurants."
+      },
+      "changes": {
+        "h": "Updates & contact",
+        "p1": "We may revise these Terms of Service as our platform grows and update the effective date above. Questions about these terms can be sent through our Contact page."
+      }
+    },
+    "note": "Plain-language terms provided for clarity; these do not replace formal legal advice.",
+    "privacyLink": "Read Privacy Policy",
+    "contactLink": "Contact Us"
   }
 }

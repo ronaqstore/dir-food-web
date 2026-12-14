@@ -2,17 +2,15 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import { useArea } from '../context/area-context';
-import { usePublicAreasQuery, usePublicCitiesQuery } from '../api/queries';
-import {
-  IconCheck,
-  IconChevronDown,
-  IconLoader2,
-  IconMapPin,
-  IconSearch,
-  IconX,
-} from '@/components/icons';
+import { SearchablePaginatedSelect } from '@/components/common/searchable-paginated-select';
+import { IconCheck, IconLoader2, IconMapPin, IconX } from '@/components/icons';
+import { useRemoteSelect } from '@/hooks/use-remote-select';
+import type { RemoteSelectFetchParams, RemoteSelectPageResult } from '@/types/pages';
+import { directoryService } from '../api/directory.service';
 import type { PublicArea, PublicCity } from '../api/types';
+import { useArea } from '../context/area-context';
+
+const ALL_AREA_VALUE = '__all__';
 
 export function AreaModal() {
   const t = useTranslations();
@@ -22,59 +20,100 @@ export function AreaModal() {
     selectedArea,
     setSelectedArea,
     isAreaModalOpen,
-    closeAreaModal,
+    closeAreaModal
   } = useArea();
-
-  const { data: cities = [] } = usePublicCitiesQuery();
 
   const [activeCity, setActiveCity] = React.useState<PublicCity | null>(null);
   const [activeArea, setActiveArea] = React.useState<PublicArea | null>(null);
-
   const [isDistrictOpen, setIsDistrictOpen] = React.useState(false);
   const [isAreaOpen, setIsAreaOpen] = React.useState(false);
 
-  const [districtSearch, setDistrictSearch] = React.useState('');
-  const [areaSearch, setAreaSearch] = React.useState('');
-  const [areaVisibleLimit, setAreaVisibleLimit] = React.useState(40);
+  const citiesMapRef = React.useRef<Map<string, PublicCity>>(new Map());
+  const areasMapRef = React.useRef<Map<string, PublicArea>>(new Map());
 
-  const districtInputRef = React.useRef<HTMLInputElement>(null);
-  const areaInputRef = React.useRef<HTMLInputElement>(null);
-
-  React.useEffect(() => {
-    if (isAreaModalOpen) {
-      const initialCity = selectedCity || cities[0] || null;
-      setActiveCity(initialCity);
-      setActiveArea(selectedArea);
-      setIsDistrictOpen(false);
-      setIsAreaOpen(false);
-      setDistrictSearch('');
-      setAreaSearch('');
-      setAreaVisibleLimit(40);
-    }
-  }, [isAreaModalOpen, selectedCity, selectedArea, cities]);
-
-  const { data: areas = [], isLoading: isLoadingAreas } = usePublicAreasQuery(
-    activeCity?.id,
+  const fetchCitiesPage = React.useCallback(
+    async ({ page, limit, q }: RemoteSelectFetchParams): Promise<RemoteSelectPageResult> => {
+      const res = await directoryService.getCitiesPage({ page, limit, q });
+      for (const item of res.data) {
+        citiesMapRef.current.set(item.id, item);
+      }
+      return {
+        options: res.data.map((c) => ({ value: c.id, label: c.name })),
+        total: res.meta.total,
+        hasMore: res.meta.hasMore
+      };
+    },
+    []
   );
 
-  React.useEffect(() => {
-    setAreaVisibleLimit(40);
-  }, [activeCity?.id, areaSearch]);
+  const citiesRemote = useRemoteSelect({
+    fetchPage: fetchCitiesPage,
+    pageSize: 20,
+    enabled: isAreaModalOpen
+  });
 
-  React.useEffect(() => {
-    if (isDistrictOpen) {
-      setTimeout(() => districtInputRef.current?.focus(), 60);
-    }
-  }, [isDistrictOpen]);
+  const activeCityId = activeCity?.id ?? '';
 
-  React.useEffect(() => {
-    if (isAreaOpen) {
-      setTimeout(() => areaInputRef.current?.focus(), 60);
-    }
-  }, [isAreaOpen]);
+  const fetchAreasPage = React.useCallback(
+    async ({ page, limit, q }: RemoteSelectFetchParams): Promise<RemoteSelectPageResult> => {
+      if (!activeCityId) {
+        return { options: [], total: 0, hasMore: false };
+      }
+      const res = await directoryService.getAreasPage({
+        cityId: activeCityId,
+        page,
+        limit,
+        q
+      });
+      for (const item of res.data) {
+        areasMapRef.current.set(item.id, item);
+      }
+      return {
+        options: res.data.map((a) => ({ value: a.id, label: a.name })),
+        total: res.meta.total,
+        hasMore: res.meta.hasMore
+      };
+    },
+    [activeCityId]
+  );
+
+  const areasRemote = useRemoteSelect({
+    fetchPage: fetchAreasPage,
+    pageSize: 20,
+    enabled: isAreaModalOpen && Boolean(activeCityId),
+    resetKey: activeCityId
+  });
 
   React.useEffect(() => {
     if (!isAreaModalOpen) return;
+    if (selectedCity) {
+      citiesMapRef.current.set(selectedCity.id, selectedCity);
+    }
+    if (selectedArea) {
+      areasMapRef.current.set(selectedArea.id, selectedArea);
+    }
+    const cachedCities = citiesMapRef.current;
+    const firstCached = selectedCity
+      ? selectedCity
+      : cachedCities.size > 0
+        ? (cachedCities.values().next().value ?? null)
+        : null;
+    setActiveCity(firstCached);
+    setActiveArea(selectedArea);
+    setIsDistrictOpen(false);
+    setIsAreaOpen(false);
+  }, [isAreaModalOpen, selectedCity, selectedArea]);
+
+  React.useEffect(() => {
+    if (!isAreaModalOpen || activeCity || citiesRemote.options.length === 0) return;
+    const firstCity = citiesMapRef.current.get(citiesRemote.options[0].value) ?? null;
+    if (firstCity) {
+      setActiveCity(firstCity);
+    }
+  }, [isAreaModalOpen, activeCity, citiesRemote.options]);
+
+  React.useEffect(() => {
+    if (!isAreaModalOpen || typeof window === 'undefined') return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (isDistrictOpen) {
@@ -90,64 +129,32 @@ export function AreaModal() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isAreaModalOpen, isDistrictOpen, isAreaOpen, closeAreaModal]);
 
-  const filteredDistricts = React.useMemo(() => {
-    if (!districtSearch.trim()) return cities;
-    const q = districtSearch.trim().toLowerCase();
-    return cities.filter((c) => c.name.toLowerCase().includes(q));
-  }, [cities, districtSearch]);
-
-  const filteredAreas = React.useMemo(() => {
-    if (!areaSearch.trim()) return areas;
-    const q = areaSearch.trim().toLowerCase();
-    return areas.filter((a) => a.name.toLowerCase().includes(q));
-  }, [areas, areaSearch]);
-
-  const displayedAreas = React.useMemo(() => {
-    return filteredAreas.slice(0, areaVisibleLimit);
-  }, [filteredAreas, areaVisibleLimit]);
-
-  const handleToggleDistrictDropdown = () => {
-    setIsDistrictOpen((prev) => !prev);
-    setIsAreaOpen(false);
+  const handleDistrictOpenChange = (open: boolean) => {
+    setIsDistrictOpen(open);
+    if (open) setIsAreaOpen(false);
   };
 
-  const handleToggleAreaDropdown = () => {
-    setIsAreaOpen((prev) => !prev);
-    setIsDistrictOpen(false);
+  const handleAreaOpenChange = (open: boolean) => {
+    setIsAreaOpen(open);
+    if (open) setIsDistrictOpen(false);
   };
 
-  const handleSelectDistrict = (city: PublicCity) => {
-    setActiveCity(city);
-    setActiveArea(null);
-    setIsDistrictOpen(false);
-    setDistrictSearch('');
-  };
-
-  const handleSelectArea = (area: PublicArea | null) => {
-    setActiveArea(area);
-    setIsAreaOpen(false);
-    setAreaSearch('');
-  };
-
-  const handleAreaScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.currentTarget;
-    if (target.scrollTop + target.clientHeight >= target.scrollHeight - 30) {
-      if (areaVisibleLimit < filteredAreas.length) {
-        setAreaVisibleLimit((prev) =>
-          Math.min(prev + 40, filteredAreas.length),
-        );
-      }
+  const handleSelectDistrict = (cityId: string) => {
+    const city = citiesMapRef.current.get(cityId) ?? null;
+    if (city) {
+      setActiveCity(city);
+      setActiveArea(null);
     }
+    setIsDistrictOpen(false);
   };
 
-  const handleDistrictSearchChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setDistrictSearch(e.target.value);
-  };
-
-  const handleAreaSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setAreaSearch(e.target.value);
+  const handleSelectArea = (areaId: string) => {
+    if (!areaId || areaId === ALL_AREA_VALUE) {
+      setActiveArea(null);
+    } else {
+      setActiveArea(areasMapRef.current.get(areaId) ?? null);
+    }
+    setIsAreaOpen(false);
   };
 
   const handleConfirm = () => {
@@ -159,6 +166,9 @@ export function AreaModal() {
   };
 
   if (!isAreaModalOpen) return null;
+
+  const allInCityLabel = `${t('directory.all')} ${activeCity?.name ?? ''}`.trim();
+  const emptyAreasText = `${t('directory.noAreasIn')} ${activeCity?.name ?? ''} ${t('directory.yet')}`.trim();
 
   return (
     <div className='fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150'>
@@ -180,15 +190,10 @@ export function AreaModal() {
               <IconMapPin className='h-5 w-5' />
             </div>
             <div>
-              <h2
-                id='area-modal-title'
-                className='text-base font-bold text-foreground'
-              >
+              <h2 id='area-modal-title' className='text-base font-bold text-foreground'>
                 {t('directory.selectAreaTitle')}
               </h2>
-              <p className='text-xs text-muted-foreground'>
-                {t('directory.selectAreaDesc')}
-              </p>
+              <p className='text-xs text-muted-foreground'>{t('directory.selectAreaDesc')}</p>
             </div>
           </div>
           <button
@@ -204,92 +209,58 @@ export function AreaModal() {
         <div className='py-4 space-y-4'>
           <div className='space-y-1.5'>
             <div className='flex items-center justify-between'>
-              <label className='text-xs font-semibold text-foreground flex items-center gap-1.5'>
+              <label
+                htmlFor='area-modal-district'
+                className='text-xs font-semibold text-foreground flex items-center gap-1.5'
+              >
                 <span className='flex h-4 w-4 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary'>
                   1
                 </span>
                 <span>{t('directory.selectDistrict')}</span>
               </label>
-              <span className='text-[10px] text-muted-foreground'>
-                {cities.length} {t('directory.districts')}
-              </span>
+              {citiesRemote.total > 0 ? (
+                <span className='text-[10px] text-muted-foreground'>
+                  {citiesRemote.total} {t('directory.districts')}
+                </span>
+              ) : null}
             </div>
 
-            <div className='relative'>
-              <button
-                type='button'
-                onClick={handleToggleDistrictDropdown}
-                className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                  isDistrictOpen
-                    ? 'border-primary ring-2 ring-primary/20 bg-background text-foreground'
-                    : 'border-border bg-muted/40 hover:bg-muted/70 text-foreground'
-                }`}
-              >
-                <div className='flex items-center gap-2 truncate'>
-                  <IconMapPin className='h-3.5 w-3.5 text-primary shrink-0' />
-                  <span className='font-semibold truncate'>
-                    {activeCity?.name ?? t('directory.selectDistrictPlaceholder')}
-                  </span>
-                </div>
-                <IconChevronDown
-                  className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-200 ${
-                    isDistrictOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {isDistrictOpen && (
-                <div className='mt-1.5 rounded-xl border border-border bg-card p-2 shadow-lg animate-in fade-in-50 zoom-in-95 duration-100 space-y-2'>
-                  <div className='relative'>
-                    <IconSearch className='absolute inset-s-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground' />
-                    <input
-                      ref={districtInputRef}
-                      type='text'
-                      value={districtSearch}
-                      onChange={handleDistrictSearchChange}
-                      placeholder={t('directory.searchDistrictPlaceholder')}
-                      autoComplete='off'
-                      suppressHydrationWarning
-                      className='w-full rounded-lg bg-muted/50 ps-8 pe-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground outline-none border border-border/60 focus:border-primary'
-                    />
-                  </div>
-
-                  <div className='max-h-52 overflow-y-auto scrollbar-none space-y-0.5 pe-0.5'>
-                    {filteredDistricts.length === 0 ? (
-                      <p className='py-4 text-center text-xs text-muted-foreground'>
-                        {t('directory.noRestaurants')}
-                      </p>
-                    ) : (
-                      filteredDistricts.map((city) => {
-                        const isSelected = activeCity?.id === city.id;
-                        return (
-                          <button
-                            key={city.id}
-                            type='button'
-                            onClick={() => handleSelectDistrict(city)}
-                            className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition-colors cursor-pointer text-start ${
-                              isSelected
-                                ? 'bg-primary text-primary-foreground font-semibold'
-                                : 'hover:bg-muted text-foreground'
-                            }`}
-                          >
-                            <span className='truncate'>{city.name}</span>
-                            {isSelected && (
-                              <IconCheck className='h-3.5 w-3.5 shrink-0 ms-1' />
-                            )}
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+            <SearchablePaginatedSelect
+              id='area-modal-district'
+              mode='inline'
+              leadingIcon={<IconMapPin className='h-3.5 w-3.5 text-primary shrink-0' />}
+              value={activeCity?.id ?? ''}
+              displayValue={activeCity?.name ?? ''}
+              placeholder={t('directory.selectDistrictPlaceholder')}
+              searchPlaceholder={t('directory.searchDistrictPlaceholder')}
+              emptyText={t('common.noResults')}
+              loadMoreLabel={t('common.loadMore')}
+              loadingLabel={t('common.loadingMore')}
+              showingOfText={t('common.showingOf', {
+                count: citiesRemote.options.length,
+                total: citiesRemote.total
+              })}
+              allLoadedLabel={t('common.allLoaded')}
+              options={citiesRemote.options}
+              search={citiesRemote.search}
+              onSearchChange={citiesRemote.setSearch}
+              onLoadMore={citiesRemote.loadMore}
+              hasMoreRemote={citiesRemote.hasMore}
+              isLoading={citiesRemote.isLoading}
+              totalRemote={citiesRemote.total}
+              pageSize={20}
+              open={isDistrictOpen}
+              onOpenChange={handleDistrictOpenChange}
+              onSelect={handleSelectDistrict}
+            />
           </div>
 
           <div className='space-y-1.5'>
             <div className='flex items-center justify-between'>
-              <label className='text-xs font-semibold text-foreground flex items-center gap-1.5'>
+              <label
+                htmlFor='area-modal-area'
+                className='text-xs font-semibold text-foreground flex items-center gap-1.5'
+              >
                 <span className='flex h-4 w-4 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary'>
                   2
                 </span>
@@ -297,114 +268,47 @@ export function AreaModal() {
                   {t('directory.chooseAreaIn')} {activeCity?.name ?? ''}
                 </span>
               </label>
-              {activeCity && (
+              {activeCity ? (
                 <span className='text-[10px] text-primary font-medium'>
-                  {isLoadingAreas ? (
+                  {areasRemote.isLoading ? (
                     <IconLoader2 className='inline h-3 w-3 animate-spin' />
                   ) : (
-                    `${areas.length} ${t('directory.areasLoaded')}`
+                    `${areasRemote.total} ${t('directory.areasLoaded')}`
                   )}
                 </span>
-              )}
+              ) : null}
             </div>
 
-            <div className='relative'>
-              <button
-                type='button'
-                onClick={handleToggleAreaDropdown}
-                className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                  isAreaOpen
-                    ? 'border-primary ring-2 ring-primary/20 bg-background text-foreground'
-                    : 'border-border bg-muted/40 hover:bg-muted/70 text-foreground'
-                }`}
-              >
-                <div className='flex items-center gap-2 truncate'>
-                  <IconMapPin className='h-3.5 w-3.5 text-primary shrink-0' />
-                  <span className='font-semibold truncate'>
-                    {activeArea
-                      ? activeArea.name
-                      : `${t('directory.all')} ${activeCity?.name ?? ''}`}
-                  </span>
-                </div>
-                <IconChevronDown
-                  className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-200 ${
-                    isAreaOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {isAreaOpen && (
-                <div className='mt-1.5 rounded-xl border border-border bg-card p-2 shadow-lg animate-in fade-in-50 zoom-in-95 duration-100 space-y-2'>
-                  <div className='relative'>
-                    <IconSearch className='absolute inset-s-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground' />
-                    <input
-                      ref={areaInputRef}
-                      type='text'
-                      value={areaSearch}
-                      onChange={handleAreaSearchChange}
-                      placeholder={t('directory.searchAreaPlaceholder')}
-                      autoComplete='off'
-                      suppressHydrationWarning
-                      className='w-full rounded-lg bg-muted/50 ps-8 pe-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground outline-none border border-border/60 focus:border-primary'
-                    />
-                  </div>
-
-                  <div
-                    onScroll={handleAreaScroll}
-                    className='max-h-56 overflow-y-auto scrollbar-none space-y-0.5 pe-0.5'
-                  >
-                    <button
-                      type='button'
-                      onClick={() => handleSelectArea(null)}
-                      className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition-colors cursor-pointer text-start ${
-                        activeArea === null
-                          ? 'bg-primary text-primary-foreground font-semibold'
-                          : 'hover:bg-muted text-foreground'
-                      }`}
-                    >
-                      <span className='truncate font-medium'>
-                        {t('directory.all')} {activeCity?.name ?? ''}
-                      </span>
-                      {activeArea === null && (
-                        <IconCheck className='h-3.5 w-3.5 shrink-0 ms-1' />
-                      )}
-                    </button>
-
-                    {isLoadingAreas ? (
-                      <div className='py-6 text-center'>
-                        <IconLoader2 className='mx-auto h-5 w-5 animate-spin text-primary' />
-                      </div>
-                    ) : displayedAreas.length === 0 ? (
-                      <p className='py-4 text-center text-xs text-muted-foreground'>
-                        {t('directory.noAreasIn')} {activeCity?.name ?? ''}{' '}
-                        {t('directory.yet')}
-                      </p>
-                    ) : (
-                      displayedAreas.map((area) => {
-                        const isSelected = activeArea?.id === area.id;
-                        return (
-                          <button
-                            key={area.id}
-                            type='button'
-                            onClick={() => handleSelectArea(area)}
-                            className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition-colors cursor-pointer text-start ${
-                              isSelected
-                                ? 'bg-primary text-primary-foreground font-semibold'
-                                : 'hover:bg-muted text-foreground'
-                            }`}
-                          >
-                            <span className='truncate'>{area.name}</span>
-                            {isSelected && (
-                              <IconCheck className='h-3.5 w-3.5 shrink-0 ms-1' />
-                            )}
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+            <SearchablePaginatedSelect
+              id='area-modal-area'
+              mode='inline'
+              leadingIcon={<IconMapPin className='h-3.5 w-3.5 text-primary shrink-0' />}
+              value={activeArea ? activeArea.id : ALL_AREA_VALUE}
+              displayValue={activeArea ? activeArea.name : allInCityLabel}
+              placeholder={t('directory.selectAreaPlaceholder')}
+              searchPlaceholder={t('directory.searchAreaPlaceholder')}
+              emptyText={emptyAreasText}
+              loadMoreLabel={t('common.loadMore')}
+              loadingLabel={t('common.loadingMore')}
+              showingOfText={t('common.showingOf', {
+                count: areasRemote.options.length,
+                total: areasRemote.total
+              })}
+              allLoadedLabel={t('common.allLoaded')}
+              allOption={{ value: ALL_AREA_VALUE, label: allInCityLabel }}
+              options={areasRemote.options}
+              search={areasRemote.search}
+              onSearchChange={areasRemote.setSearch}
+              onLoadMore={areasRemote.loadMore}
+              hasMoreRemote={areasRemote.hasMore}
+              isLoading={areasRemote.isLoading}
+              totalRemote={areasRemote.total}
+              pageSize={20}
+              disabled={!activeCity}
+              open={isAreaOpen}
+              onOpenChange={handleAreaOpenChange}
+              onSelect={handleSelectArea}
+            />
           </div>
         </div>
 
